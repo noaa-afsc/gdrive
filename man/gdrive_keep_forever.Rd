@@ -17,7 +17,7 @@ gdrive_keep_forever(local_path, gdrive_dribble, ...)
 Returns a message whether updates to \code{keepForever} were successful.
 }
 \description{
-If a file on the drive is ever manually uploaded (instead of using \code{gdrive_upload()}), it's \code{keepForever} option
+If a file on the drive is ever manually uploaded (instead of using \code{gdrive_upload()}), its \code{keepForever} option
 will not be set to TRUE automatically. This will cause checks in the package to throw warnings. This function will
 scan through all versions of a file where keepForever is FALSE and set them to TRUE.
 }

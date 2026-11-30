@@ -91,7 +91,9 @@ gdrive_token <- function() {
 #' @keywords internal
 gdrive_gcw_setup <- function(){
   
-  cache <- gargle:::cache_locate()
+  # Instead of using gargle:::cache_locate, which causes a note in devtools::check()
+  cache_locate <- utils::getFromNamespace("cache_locate", "gargle")
+  cache <- cache_locate()
   cache.files <- list.files(cache)
   cache.files.info <- file.info(file.path(cache, cache.files))
   

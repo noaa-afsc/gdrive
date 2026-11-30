@@ -50,7 +50,7 @@ gdrive_set_dribble <- function(gdrive_path = NULL, shared_id = "default_gdrive_i
     )
     # If you get more than one match, keep the one with the root folder as the parent
     if(nrow(dribble_out) > 1 ) {
-      dribble_out <- dribble_out[which(googledrive:::drive_reveal_parent(dribble_out)$id_parent == id), ]
+      dribble_out <- dribble_out[which(googledrive::drive_reveal(dribble_out, what = "parent")$id_parent == id), ]
     }
   }
 
