@@ -124,7 +124,7 @@ gdrive_get_shared_id <- function(shared_id) {
   if(shared_id == "default_gdrive_id") {
     shared_id.pull <- Sys.getenv("default_gdrive_id")
     if(nchar(shared_id.pull) == 0) {
-      cat("\nYou have not yet specified a Google Shared Drive as your default.\n\n")
+      cat("You have not yet specified a Google Shared Drive as your default.\n\n")
       cat(paste0(
         "Run ", crayon::green("usethis::edit_r_environ()"), " to add your default shared drive ID using the syntax:\n",
         "\033[1m  default_gdrive_id = \"<drive_id>\"\033[22m\n\n",
@@ -343,10 +343,10 @@ parse_dribble <- function(gdrive_dribble, l_path) {
     }
     # Check to make sure keepForever is checked for all versions
     if( any(sapply(revision_lst, "[[", "keepForever") != T) ){
-      warning(paste0(
+      warning(cat(paste0(
         "Versions ", paste0(which(sapply(revision_lst, "[[", "keepForever") != T), collapse = ", "),
-        " have keepForever = FALSE!\nUse function ", crayon::yellow("gdrive_keep_forever()"), " to fix this!\n"
-      ))
+        " have keepForever = FALSE!\n"
+      )))
     }
     
   } else if ( nrow(gdrive_item) == 0 ){
