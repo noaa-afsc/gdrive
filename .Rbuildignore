@@ -3,4 +3,6 @@
 ^\.github$
 ^\.gitleaks\.toml$
 ^\.Rproj\.user$
+^tests/test_data$
 ^tests/function_test_script.R$
+^tutorials$
